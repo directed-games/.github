@@ -8,8 +8,8 @@ Tools for making games on the web. We build in the open: a map editor, a WebGPU 
 
 ## Open source projects
 
-### Directed Engine
-**[directed-engine](https://github.com/directed-games/directed-engine)** · JavaScript · Apache 2.0 + Commons Clause (source-available)
+### Directed Workbench
+**[Workbench](https://github.com/directed-games/workbench)** · JavaScript · Apache 2.0 + Commons Clause (source-available)
 
 A browser map editor for game maps seen from above. Edit a map's plan, check that it fits, view it in 3D, and review the game's models (GLB and FBX) in a built-in model viewer. The core works for any game; game-specific pieces, checks and build steps live in one project config file. It runs on your machine only, with no runtime dependencies.
 
