@@ -2,7 +2,7 @@
 
 Tools for making games on the web. We build in the open: a map editor, a WebGPU lighting kit, a real-time ocean, and the ComfyUI pipelines we use for 3D assets and AI video.
 
-[directedgames.com](https://directedgames.com) · [Browse the toolkit](https://directedgames.com/tools/)
+[directedgames.com](https://directedgames.com) · [Browse the toolkit](https://directedgames.com/build/)
 
 ---
 
