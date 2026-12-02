@@ -18,6 +18,11 @@ A browser map editor for game maps seen from above. Edit a map's plan, check tha
 
 A drop-in WebGPU lighting kit for Three.js r187: sky, sun shadows, global illumination, hybrid BVH ray tracing, GPU lightmapping, IES and projector lights, volumetrics, look presets, diagnostics and post-processing. It drops into an existing scene and keeps your own lights, materials and camera.
 
+### Directed Desert
+**[directed-desert](https://github.com/directed-games/directed-desert)** · JavaScript · MIT
+
+A WebGPU desert for Three.js r187: dune fields baked from wind physics in a second or two, drawn as a walkable sand sea with kilometre-long dune shadows, ripples, footprints, blowing sand, rocks and plants. The dune bake has no dependencies, and no textures or models are shipped: every dune, stone and plant is made in code from a seed.
+
 ### Directed Ocean
 **[directed-ocean](https://github.com/directed-games/directed-ocean)** · JavaScript · MIT
 
