@@ -21,7 +21,7 @@ A drop-in WebGPU lighting kit for Three.js r187: sky, sun shadows, global illumi
 ### Directed Desert
 **[directed-desert](https://github.com/directed-games/directed-desert)** · JavaScript · MIT
 
-A WebGPU desert for Three.js r187: dune fields baked from wind physics in a second or two, drawn as a walkable sand sea with kilometre-long dune shadows, ripples, footprints, blowing sand, rocks and plants. The dune bake has no dependencies, and no textures or models are shipped: every dune, stone and plant is made in code from a seed.
+A WebGPU desert for Three.js r187: dune fields baked from wind physics in about 20 seconds (once, then cached), drawn as a walkable sand sea with kilometre-long dune shadows, ripples, footprints, blowing sand, rocks and plants. The dune bake has no dependencies, and no textures or models are shipped: every dune, stone and plant is made in code from a seed.
 
 ### Directed Ocean
 **[directed-ocean](https://github.com/directed-games/directed-ocean)** · JavaScript · MIT
