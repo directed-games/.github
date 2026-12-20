@@ -103,7 +103,7 @@ npm start   # opens http://127.0.0.1:8793/ on the sample project
 |---|---|---|---|---|
 | **[`comfy-ui-ai-video-3d-workflows`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows)** | Unified ComfyUI workflow pack wired directly into **Workbench** and **Storyboard**: Ideogram 4.6 Dev image gen/edit, AI video/lip-sync, and 3D assets + Blender QA (supersedes archived [`ai-3d-model-workflows`](https://github.com/directed-games/ai-3d-model-workflows)) | ComfyUI `0.48.2`, Python, Blender (RTX 4090 tested) | MIT | [`pipeline.json`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows/blob/main/pipeline.json) · [`CLAUDE.md`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows/blob/main/CLAUDE.md) |
 | **[`comfy-ui-agentic-storyboard`](https://github.com/directed-games/comfy-ui-agentic-storyboard)** | Local browser storyboard & filmkit for human + AI agent video directing, frame revision, TTS, rendering & cut assembly | Python, ComfyUI, FFmpeg | MIT | [`AGENTS.md`](https://github.com/directed-games/comfy-ui-agentic-storyboard/blob/main/AGENTS.md) |
-| **[`community-tools`](https://github.com/directed-games/community-tools)** | PR-reviewed registry of 220+ open-source game-dev tools, skills & portable rendering techniques powering `directedgames.com/build/` | Markdown + JSON manifest + GitHub Actions | MIT | [`SKILL.md`](https://github.com/directed-games/community-tools/blob/main/SKILL.md) · [`dist/manifest.json`](https://github.com/directed-games/community-tools/blob/main/dist/manifest.json) |
+| **[`community-tools`](https://github.com/directed-games/community-tools)** | PR-reviewed registry of 220+ open-source game-dev tools, skills & portable rendering techniques powering `directedgames.com/build/` | Markdown + GitHub Actions + live JSON API | MIT | [`SKILL.md`](https://github.com/directed-games/community-tools/blob/main/SKILL.md) · [`tools/`](https://github.com/directed-games/community-tools/tree/main/tools) |
 
 ---
 
@@ -135,8 +135,8 @@ curl "https://directedgames.com/api/v1/tools/charbaby"
 ### 2. LLM-Native Indexes & Drop-In Skill
 
 - **Compact index:** [`https://directedgames.com/llms.txt`](https://directedgames.com/llms.txt)
+- **Full digest:** [`https://directedgames.com/llms-full.txt`](https://directedgames.com/llms-full.txt)
 - **Coding-agent skill:** [`https://directedgames.com/tools-skill.md`](https://directedgames.com/tools-skill.md) (source: [`community-tools/SKILL.md`](https://github.com/directed-games/community-tools/blob/main/SKILL.md))
-- **Structured registry manifest:** [`community-tools/dist/manifest.json`](https://github.com/directed-games/community-tools/blob/main/dist/manifest.json)
 
 ### 3. Fast Package Installs
 
