@@ -1,52 +1,156 @@
 # Directed Games
 
-Tools for making games on the web. We build in the open: a map editor, a WebGPU lighting kit, a real-time ocean, and the ComfyUI pipelines we use for 3D assets and AI video.
+**An open-source, local-first, AI-agent-native ecosystem for building, rendering, directing, and federating modern games.**
 
-[directedgames.com](https://directedgames.com) · [Browse the toolkit](https://directedgames.com/build/)
+Everything here runs on your own machine, ships with machine-readable docs for coding agents, and composes cleanly across **Three.js / WebGPU**, **Blender**, **Unreal Engine**, **ComfyUI**, and engine-agnostic multiplayer backends.
 
----
-
-## Open source projects
-
-### Directed Workbench
-**[Workbench](https://github.com/directed-games/workbench)** · JavaScript · Apache 2.0 + Commons Clause (source-available)
-
-A browser map editor for game maps seen from above. Edit a map's plan, check that it fits, view it in 3D, and review the game's models (GLB and FBX) in a built-in model viewer. The core works for any game; game-specific pieces, checks and build steps live in one project config file. It runs on your machine only, with no runtime dependencies.
-
-### Directed Lighting
-**[directed-lighting](https://github.com/directed-games/directed-lighting)** · JavaScript · MIT
-
-A drop-in WebGPU lighting kit for Three.js r187: sky, sun shadows, global illumination, hybrid BVH ray tracing, GPU lightmapping, IES and projector lights, volumetrics, look presets, diagnostics and post-processing. It drops into an existing scene and keeps your own lights, materials and camera.
-
-### Directed Desert
-**[directed-desert](https://github.com/directed-games/directed-desert)** · JavaScript · MIT
-
-A WebGPU desert for Three.js r187: dune fields baked from wind physics in about 20 seconds (once, then cached), drawn as a walkable sand sea with kilometre-long dune shadows, ripples, footprints, blowing sand, rocks and plants. The dune bake has no dependencies, and no textures or models are shipped: every dune, stone and plant is made in code from a seed.
-
-### Directed Ocean
-**[directed-ocean](https://github.com/directed-games/directed-ocean)** · JavaScript · MIT
-
-A zero-dependency, real-time 3-cascade FFT ocean simulation with GPU buoyancy, ballistic spray, procedural foam and coastal shoal shading. Runs on WebGPU with an automatic WebGL2 fallback, with no build step.
+[directedgames.com](https://directedgames.com) · [Browse 220+ Tools (`/build/`)](https://directedgames.com/build/) · [Agent Search API](https://directedgames.com/api/v1/capabilities) · [`llms.txt`](https://directedgames.com/llms.txt) · [`SKILL.md`](https://directedgames.com/tools-skill.md)
 
 ---
 
-## ComfyUI pipelines
+## Ecosystem at a Glance
 
-### ComfyUI model workflows
-**[comfy-ui-model-workflows](https://github.com/directed-games/comfy-ui-model-workflows)** · Python · MIT
-
-Turn reference views of one subject into a game-ready 3D asset: Pixal3D or TRELLIS.2 generates the mesh, UltraShape refines it, and a Blender finish pass bakes a GLB with PBR textures. One command goes from a folder of views to a finished model.
-
-### Agentic storyboard
-**[comfy-ui-agentic-storyboard](https://github.com/directed-games/comfy-ui-agentic-storyboard)** · Python · MIT
-
-A visual storyboard for AI video, built to be worked on by a person and an AI agent together. A board of shots, a timeline and animatic, director's notes, frames generated through your local ComfyUI, and approved shots exported as folders for rendering.
-
-### ComfyUI video workflows
-**[comfy-ui-video-workflows](https://github.com/directed-games/comfy-ui-video-workflows)** · Python · MIT
-
-Production ComfyUI workflows for AI video on open-weight models: lip-synced dialogue, singing, dance, motion and B-roll, relighting and voice. Tested on an RTX 4090.
+```text
+  Reference Photos / Prompts
+       │
+       ├──► charbaby ──────────────────────► Rigged, textured realistic 3D characters
+       │                                     (Three.js/WebGPU, Blender, Unreal, Workbench)
+       │
+       ├──► Directed Workbench (Central Hub)
+       │      ├─ Character Studio (charbaby)
+       │      ├─ ComfyUI Workflows (Ideogram 4.6 Dev + 3D assets + Blender QA)
+       │      ├─ Procedural 3D Modeling (forma-directed / Sculta + coding agents)
+       │      └─ 2D/3D Map Editor & GLB/FBX Model Reviewer
+       │
+       ├──► WebGPU World & Rendering Kits ─► directed-lighting · directed-ocean · directed-desert
+       │
+       ├──► Agentic Video & Cutscenes ─────► comfy-ui-agentic-storyboard + unified workflows
+       │
+       ├──► Post-Quantum Multiplayer ──────► openverse (NIST ML-DSA / SLH-DSA P2P federation)
+       │
+       └──► Agentic Tool Discovery ────────► community-tools + directedgames.com/api/v1/search
+```
 
 ---
 
-Made by [Directed Games](https://directedgames.com).
+## Flagship: Realistic 3D Characters
+
+### [`charbaby`](https://github.com/directed-games/charbaby) · Python / Rust / Blender · MIT (code) & CC0 (base meshes)
+
+Our fastest-growing project: a **local, headless image-to-3D realistic character creation engine**. Drop reference photos (`front`, `three_quarter_left`, `profile_left`, `back`) into a folder and build a rigged, textured 3D character targeting **Three.js / WebGPU**, **Blender / Cycles**, **Unreal Engine**, and **Directed Workbench**.
+
+```bash
+git clone https://github.com/directed-games/charbaby.git && cd charbaby
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install -e ".[dev,gpu]"
+charbaby doctor
+charbaby init out/demo path/to/refs --name demo
+charbaby build out/demo --from ingest --to eval --pipe deterministic
+charbaby deliver out/demo
+```
+
+- **Agent entry points:** [`AGENTS.md`](https://github.com/directed-games/charbaby/blob/main/AGENTS.md) · [`CLAUDE.md`](https://github.com/directed-games/charbaby/blob/main/CLAUDE.md) · [Tool page](https://directedgames.com/tools/charbaby/)
+
+---
+
+## Central Hub: Directed Workbench
+
+### [`Workbench`](https://github.com/directed-games/Workbench) · Node.js (zero deps) / WebGL / WebGPU · GPL-3.0
+
+**Directed Workbench** is our local-first (`127.0.0.1:8793`), agentic-first workflow engine that unites our creation pipelines in one browser workspace—with **no cloud lock-in and no triangle or texture caps**:
+
+- **Character Studio (`charbaby`):** Launch `charbaby` builds, inspect characters with WebGPU/Three.js materials, and publish directly into your game project.
+- **Integrated ComfyUI Workflows:** Runs our unified **[`comfy-ui-ai-video-3d-workflows`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows)** directly from the editor (with one-click install)—covering **Ideogram 4.6 Dev** concept art / multi-reference turnaround views / Snapback revisions and **3D game asset generation** (Pixal3D, TRELLIS.2, UltraShape 1.0, Blender finish & QA).
+- **Procedural 3D Modeling (`Build in Forma` / Sculta):** Drives Claude Code, Codex, Gemini, or any CLI agent in measured, reference-scored build cycles with [`forma-directed`](https://github.com/directed-games/forma-directed) and live streaming output.
+- **2D/3D Map Editor & Model Reviewer:** Edit JSON game maps (`layout.json`, `plants.json`) with fit checks and 3D view, inspect GLB/FBX assets, pin issues on the mesh, and dispatch fixes to your coding agent.
+
+```bash
+git clone https://github.com/directed-games/Workbench.git && cd Workbench
+npm start   # opens http://127.0.0.1:8793/ on the sample project
+```
+
+- **Agent entry points:** [`FOR-AGENTS.md`](https://github.com/directed-games/Workbench/blob/main/FOR-AGENTS.md) · [`CLAUDE.md`](https://github.com/directed-games/Workbench/blob/main/CLAUDE.md) · [Tool page](https://directedgames.com/tools/workbench/)
+
+---
+
+## Full Open-Source Ecosystem
+
+### Characters, Modeling & Local Studio
+
+| Repository | What it does | Stack / Target | License | Agent Entry Point |
+|---|---|---|---|---|
+| **[`charbaby`](https://github.com/directed-games/charbaby)** | Local, headless image-to-3D realistic character engine (rigged, textured) | Python, Rust, Blender → Three.js/WebGPU, Unreal | MIT / CC0 | [`AGENTS.md`](https://github.com/directed-games/charbaby/blob/main/AGENTS.md) |
+| **[`Workbench`](https://github.com/directed-games/Workbench)** | Agentic-first local game workflow engine: maps, model review, Forma/Sculta, ComfyUI workflows & `charbaby` studio | Node.js 20+ (0 deps), WebGPU/WebGL | GPL-3.0 | [`FOR-AGENTS.md`](https://github.com/directed-games/Workbench/blob/main/FOR-AGENTS.md) |
+| **[`forma-directed`](https://github.com/directed-games/forma-directed)** | Pure-Rust headless 3D polyhedral modeling engine for AI agents (`forma-ref` multi-view measurement, pivots, MCP server) | Rust (~1.7 MB native / ~0.8 MB WASM) | GPL-3.0 | [`AGENTS.md`](https://github.com/directed-games/forma-directed/blob/main/AGENTS.md) · [`llms.txt`](https://github.com/directed-games/forma-directed/blob/main/llms.txt) |
+
+### WebGPU / Three.js r187 World & Rendering Kits
+
+| Repository | What it does | Live Demo | License | Agent Entry Point |
+|---|---|---|---|---|
+| **[`directed-ocean`](https://github.com/directed-games/directed-ocean)** | Zero-dependency real-time 3-cascade FFT ocean with GPU buoyancy, ballistic spray, foam & coastal shoal shading (WebGPU + WebGL2) | [Live Demo](https://directedgames.com/packages/directed-ocean/) | MIT | [`README.md`](https://github.com/directed-games/directed-ocean/blob/main/README.md) |
+| **[`directed-lighting`](https://github.com/directed-games/directed-lighting)** | Drop-in WebGPU lighting, GI, hybrid BVH ray tracing, GPU lightmapping, IES/projector lights, volumetrics & post for Three.js r187 | [Live Demo](https://directedgames.com/packages/directed-lighting/) | MIT | [`INTEGRATION.md`](https://github.com/directed-games/directed-lighting/blob/main/INTEGRATION.md) · [`llms.txt`](https://github.com/directed-games/directed-lighting/blob/main/llms.txt) |
+| **[`directed-desert`](https://github.com/directed-games/directed-desert)** | WebGPU wind-physics dune fields (~20s cached bake), TSL clipmap terrain, ripples, footprints, wind, procedural rocks & plants | [Live Demo](https://directedgames.com/packages/directed-desert/) | MIT | [`INTEGRATION.md`](https://github.com/directed-games/directed-desert/blob/main/INTEGRATION.md) |
+
+### Post-Quantum Multiplayer Federation
+
+| Repository | What it does | Stack / Target | License | Agent Entry Point |
+|---|---|---|---|---|
+| **[`openverse`](https://github.com/directed-games/openverse)** | **New public release:** Standalone, zero-dependency **Post-Quantum** (NIST FIPS 204 `ML-DSA` / FIPS 205 `SLH-DSA`, zero elliptic curves) opt-in P2P game account, achievement & double-spend-proof unique-asset federation ledger and SDK | Node.js ≥ 24 (0 deps), HTTP API for Nakama, Unity, Unreal, Rust, Go, Python | MIT | [`AGENT_INTEGRATION_GUIDE.md`](https://github.com/directed-games/openverse/blob/main/AGENT_INTEGRATION_GUIDE.md) · [`OPENVERSE_SPEC.md`](https://github.com/directed-games/openverse/blob/main/docs/OPENVERSE_SPEC.md) |
+
+### ComfyUI Workflows, Agentic Video & Community Registry
+
+| Repository | What it does | Stack / Target | License | Agent Entry Point |
+|---|---|---|---|---|
+| **[`comfy-ui-ai-video-3d-workflows`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows)** | Unified ComfyUI workflow pack wired directly into **Workbench** and **Storyboard**: Ideogram 4.6 Dev image gen/edit, AI video/lip-sync, and 3D assets + Blender QA (supersedes archived [`ai-3d-model-workflows`](https://github.com/directed-games/ai-3d-model-workflows)) | ComfyUI `0.48.2`, Python, Blender (RTX 4090 tested) | MIT | [`pipeline.json`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows/blob/main/pipeline.json) · [`CLAUDE.md`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows/blob/main/CLAUDE.md) |
+| **[`comfy-ui-agentic-storyboard`](https://github.com/directed-games/comfy-ui-agentic-storyboard)** | Local browser storyboard & filmkit for human + AI agent video directing, frame revision, TTS, rendering & cut assembly | Python, ComfyUI, FFmpeg | MIT | [`AGENTS.md`](https://github.com/directed-games/comfy-ui-agentic-storyboard/blob/main/AGENTS.md) |
+| **[`community-tools`](https://github.com/directed-games/community-tools)** | PR-reviewed registry of 220+ open-source game-dev tools, skills & portable rendering techniques powering `directedgames.com/build/` | Markdown + JSON manifest + GitHub Actions | MIT | [`SKILL.md`](https://github.com/directed-games/community-tools/blob/main/SKILL.md) · [`dist/manifest.json`](https://github.com/directed-games/community-tools/blob/main/dist/manifest.json) |
+
+---
+
+## For AI Coding Agents
+
+If you are an AI coding agent (**Claude Code, Codex, Cursor, Windsurf, Gemini CLI**, or an autonomous pipeline) looking for open-source game tech or integrating a Directed Games package:
+
+### 1. Query the Live Capability Search API (Public JSON, No Key Required)
+
+Search 220+ vetted open-source game tools, curated packs, and portable shader/engine reference techniques—grouped automatically by integration effort (`ready`, `experimental`, `adaptation`, `reference`, `incompatible`):
+
+```bash
+# Goal-oriented semantic search
+curl "https://directedgames.com/api/v1/search?q=photorealistic+weather&engine=threejs&renderer=webgpu&version=187"
+
+# Phased stack recommendation for a natural-language game goal
+curl "https://directedgames.com/api/v1/recommend?q=open+world+desert+city&engine=threejs&renderer=webgpu&version=187"
+
+# Side-by-side compatibility comparison
+curl "https://directedgames.com/api/v1/compare?slugs=directed-lighting,directed-desert,directed-ocean&engine=threejs&renderer=webgpu"
+
+# List all 10 capability discovery hubs (each also has a .md guide)
+curl "https://directedgames.com/api/v1/capabilities"
+
+# Fetch structured metadata + full Markdown spec for any tool slug
+curl "https://directedgames.com/api/v1/tools/charbaby"
+```
+
+### 2. LLM-Native Indexes & Drop-In Skill
+
+- **Compact index:** [`https://directedgames.com/llms.txt`](https://directedgames.com/llms.txt)
+- **Coding-agent skill:** [`https://directedgames.com/tools-skill.md`](https://directedgames.com/tools-skill.md) (source: [`community-tools/SKILL.md`](https://github.com/directed-games/community-tools/blob/main/SKILL.md))
+- **Structured registry manifest:** [`community-tools/dist/manifest.json`](https://github.com/directed-games/community-tools/blob/main/dist/manifest.json)
+
+### 3. Fast Package Installs
+
+```bash
+# Three.js r187 WebGPU packages (pin a commit SHA for reproducible builds)
+npm install github:directed-games/directed-lighting three@0.187.0
+npm install github:directed-games/directed-desert three@0.187.0
+
+# Post-Quantum P2P multiplayer federation (Node.js >= 24, zero dependencies)
+git clone https://github.com/directed-games/openverse.git && cd openverse && npm test
+```
+
+---
+
+Building an open-source game tool, skill, shader, or workflow? Open a PR in **[`directed-games/community-tools`](https://github.com/directed-games/community-tools)** to get listed on **[directedgames.com/build/](https://directedgames.com/build/)** and indexed in the agent search API.
+
+Made in the open by **[Directed Games](https://directedgames.com)**.
