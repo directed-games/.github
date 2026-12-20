@@ -19,7 +19,7 @@ Everything here runs on your own machine, ships with machine-readable docs for c
        ├──► Directed Workbench (Central Hub)
        │      ├─ Character Studio (charbaby)
        │      ├─ ComfyUI Workflows (Ideogram 4.6 Dev + 3D assets + Blender QA)
-       │      ├─ Procedural 3D Modeling (forma-directed / Sculta + coding agents)
+       │      ├─ Procedural 3D Modeling (Sculta + coding agents)
        │      └─ 2D/3D Map Editor & GLB/FBX Model Reviewer
        │
        ├──► WebGPU World & Rendering Kits ─► directed-lighting · directed-ocean · directed-desert
@@ -61,7 +61,7 @@ charbaby deliver out/demo
 
 - **Character Studio (`charbaby`):** Launch `charbaby` builds, inspect characters with WebGPU/Three.js materials, and publish directly into your game project.
 - **Integrated ComfyUI Workflows:** Runs our unified **[`comfy-ui-ai-video-3d-workflows`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows)** directly from the editor (with one-click install)—covering **Ideogram 4.6 Dev** concept art / multi-reference turnaround views / Snapback revisions and **3D game asset generation** (Pixal3D, TRELLIS.2, UltraShape 1.0, Blender finish & QA).
-- **Procedural 3D Modeling (`Build in Forma` / Sculta):** Drives Claude Code, Codex, Gemini, or any CLI agent in measured, reference-scored build cycles with [`forma-directed`](https://github.com/directed-games/forma-directed) and live streaming output.
+- **Procedural 3D Modeling (Sculta):** Drives Claude Code, Codex, Gemini, or any CLI agent in measured, reference-scored build cycles with [Sculta](https://github.com/wrong-nebula/sculta) and live streaming output.
 - **2D/3D Map Editor & Model Reviewer:** Edit JSON game maps (`layout.json`, `plants.json`) with fit checks and 3D view, inspect GLB/FBX assets, pin issues on the mesh, and dispatch fixes to your coding agent.
 
 ```bash
@@ -94,8 +94,7 @@ End-to-end local AI video production for game trailers, cutscenes, and music vid
 | Repository | What it does | Stack / Target | License | Agent Entry Point |
 |---|---|---|---|---|
 | **[`charbaby`](https://github.com/directed-games/charbaby)** | Local, headless image-to-3D realistic character engine (rigged, textured) | Python, Rust, Blender → Three.js/WebGPU, Unreal | MIT / CC0 | [`AGENTS.md`](https://github.com/directed-games/charbaby/blob/main/AGENTS.md) |
-| **[`Workbench`](https://github.com/directed-games/Workbench)** | Agentic-first local game workflow engine: maps, model review, Forma/Sculta, ComfyUI workflows & `charbaby` studio | Node.js 20+ (0 deps), WebGPU/WebGL | GPL-3.0 | [`FOR-AGENTS.md`](https://github.com/directed-games/Workbench/blob/main/FOR-AGENTS.md) |
-| **[`forma-directed`](https://github.com/directed-games/forma-directed)** | Pure-Rust headless 3D polyhedral modeling engine for AI agents (`forma-ref` multi-view measurement, pivots, MCP server) | Rust (~1.7 MB native / ~0.8 MB WASM) | GPL-3.0 | [`AGENTS.md`](https://github.com/directed-games/forma-directed/blob/main/AGENTS.md) · [`llms.txt`](https://github.com/directed-games/forma-directed/blob/main/llms.txt) |
+| **[`Workbench`](https://github.com/directed-games/Workbench)** | Agentic-first local game workflow engine: maps, model review, Sculta builds, ComfyUI workflows & `charbaby` studio | Node.js 20+ (0 deps), WebGPU/WebGL | GPL-3.0 | [`FOR-AGENTS.md`](https://github.com/directed-games/Workbench/blob/main/FOR-AGENTS.md) |
 
 ### WebGPU / Three.js r187 World & Rendering Kits
 
