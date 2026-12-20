@@ -24,7 +24,7 @@ Everything here runs on your own machine, ships with machine-readable docs for c
        │
        ├──► WebGPU World & Rendering Kits ─► directed-lighting · directed-ocean · directed-desert
        │
-       ├──► Agentic Video & Cutscenes ─────► comfy-ui-agentic-storyboard + unified workflows
+       ├──► Full AI Video Production Suite ─► comfy-ui-agentic-storyboard (board + filmkit + workflows)
        │
        ├──► Post-Quantum Multiplayer ──────► openverse (NIST ML-DSA / SLH-DSA P2P federation)
        │
@@ -73,6 +73,20 @@ npm start   # opens http://127.0.0.1:8793/ on the sample project
 
 ---
 
+## Full Local AI Video Production Suite
+
+### [`comfy-ui-agentic-storyboard`](https://github.com/directed-games/comfy-ui-agentic-storyboard) · Python / ComfyUI / FFmpeg / Blender · MIT
+
+End-to-end local AI video production for game trailers, cutscenes, and music videos—built for a director and an AI coding agent working side by side on a 24 GB GPU:
+
+- **Visual Storyboard & Agentic Directing:** Drag-and-drop shot board, beat/seconds timeline & animatic, model ladder (MOSS-Image, Qwen-Image 2.1, Ideogram 4.6 Dev w/ Snapback + 5 refs, optional GPT fallback), and full-screen **Annotate & revise** with masked pixel preservation.
+- **Direct Video & Voice Rendering:** Drives [`comfy-ui-ai-video-3d-workflows`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows) (MiniMax H3, LTX 2.5, Wan 2.2, ElevenLabs v4 TTS) directly from the board.
+- **Complete Post-Production & Compositing (`filmkit`):** Production-proven from a finished ~120-shot music video—per-person cutout & relit compositing layers, moving background plates, separate rain/sign layers, Blender 3D previz blocking, SyncNet lip-sync lag measurement & correction, likeness/blink/stillness QA scans, action re-timing, vocal-stem cutting, and final FFmpeg edit assembly synced straight back to the board.
+
+- **Agent entry points:** [`AGENTS.md`](https://github.com/directed-games/comfy-ui-agentic-storyboard/blob/main/AGENTS.md) · [`filmkit/README.md`](https://github.com/directed-games/comfy-ui-agentic-storyboard/blob/main/filmkit/README.md) · [`CLAUDE.md`](https://github.com/directed-games/comfy-ui-agentic-storyboard/blob/main/CLAUDE.md)
+
+---
+
 ## Full Open-Source Ecosystem
 
 ### Characters, Modeling & Local Studio
@@ -97,12 +111,12 @@ npm start   # opens http://127.0.0.1:8793/ on the sample project
 |---|---|---|---|---|
 | **[`openverse`](https://github.com/directed-games/openverse)** | **New public release:** Standalone, zero-dependency **Post-Quantum** (NIST FIPS 204 `ML-DSA` / FIPS 205 `SLH-DSA`, zero elliptic curves) opt-in P2P game account, achievement & double-spend-proof unique-asset federation ledger and SDK | Node.js ≥ 24 (0 deps), HTTP API for Nakama, Unity, Unreal, Rust, Go, Python | MIT | [`AGENT_INTEGRATION_GUIDE.md`](https://github.com/directed-games/openverse/blob/main/AGENT_INTEGRATION_GUIDE.md) · [`OPENVERSE_SPEC.md`](https://github.com/directed-games/openverse/blob/main/docs/OPENVERSE_SPEC.md) |
 
-### ComfyUI Workflows, Agentic Video & Community Registry
+### Video Production, ComfyUI Workflows & Community Registry
 
 | Repository | What it does | Stack / Target | License | Agent Entry Point |
 |---|---|---|---|---|
+| **[`comfy-ui-agentic-storyboard`](https://github.com/directed-games/comfy-ui-agentic-storyboard)** | **Full local AI video production suite:** visual storyboard, annotate-and-revise frames, direct ComfyUI video/TTS, and `filmkit` (per-person compositing layers, Blender previz, SyncNet lip-sync QA, re-timing & final edit assembly) | Python, ComfyUI, FFmpeg, Blender | MIT | [`AGENTS.md`](https://github.com/directed-games/comfy-ui-agentic-storyboard/blob/main/AGENTS.md) · [`filmkit/README.md`](https://github.com/directed-games/comfy-ui-agentic-storyboard/blob/main/filmkit/README.md) |
 | **[`comfy-ui-ai-video-3d-workflows`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows)** | Unified ComfyUI workflow pack wired directly into **Workbench** and **Storyboard**: Ideogram 4.6 Dev image gen/edit, AI video/lip-sync, and 3D assets + Blender QA (supersedes archived [`ai-3d-model-workflows`](https://github.com/directed-games/ai-3d-model-workflows)) | ComfyUI `0.48.2`, Python, Blender (RTX 4090 tested) | MIT | [`pipeline.json`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows/blob/main/pipeline.json) · [`CLAUDE.md`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows/blob/main/CLAUDE.md) |
-| **[`comfy-ui-agentic-storyboard`](https://github.com/directed-games/comfy-ui-agentic-storyboard)** | Local browser storyboard & filmkit for human + AI agent video directing, frame revision, TTS, rendering & cut assembly | Python, ComfyUI, FFmpeg | MIT | [`AGENTS.md`](https://github.com/directed-games/comfy-ui-agentic-storyboard/blob/main/AGENTS.md) |
 | **[`community-tools`](https://github.com/directed-games/community-tools)** | PR-reviewed registry of 220+ open-source game-dev tools, skills & portable rendering techniques powering `directedgames.com/build/` | Markdown + GitHub Actions + live JSON API | MIT | [`SKILL.md`](https://github.com/directed-games/community-tools/blob/main/SKILL.md) · [`tools/`](https://github.com/directed-games/community-tools/tree/main/tools) |
 
 ---
