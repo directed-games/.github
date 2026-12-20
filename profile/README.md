@@ -4,7 +4,7 @@
 
 Everything here runs on your own machine, ships with machine-readable docs for coding agents, and composes cleanly across **Three.js / WebGPU**, **Blender**, **Unreal Engine**, **ComfyUI**, and engine-agnostic multiplayer backends.
 
-[directedgames.com](https://directedgames.com) · [Browse 220+ Tools (`/build/`)](https://directedgames.com/build/) · [Agent Search API](https://directedgames.com/api/v1/capabilities) · [`llms.txt`](https://directedgames.com/llms.txt) · [`SKILL.md`](https://directedgames.com/tools-skill.md)
+[directedgames.com](https://directedgames.com) · [Browse 220+ Tools (`/build/`)](https://directedgames.com/build/) · [Directed AX (`/ax/`)](https://directedgames.com/ax/) · [Agent Search API](https://directedgames.com/api/v1/capabilities) · [`llms.txt`](https://directedgames.com/llms.txt) · [`AX.md`](https://directedgames.com/ax.md) · [`SKILL.md`](https://directedgames.com/tools-skill.md)
 
 ---
 
@@ -27,6 +27,8 @@ Everything here runs on your own machine, ships with machine-readable docs for c
        ├──► Full AI Video Production Suite ─► comfy-ui-agentic-storyboard (board + filmkit + workflows)
        │
        ├──► Post-Quantum Multiplayer ──────► openverse (NIST ML-DSA / SLH-DSA P2P federation)
+       │
+       ├──► Directed AX (Opt-In Knowledge) ─► directed-ax (12-tool MCP + AX.md standard + self-hostable server)
        │
        └──► Agentic Tool Discovery ────────► community-tools + directedgames.com/api/v1/search
 ```
@@ -116,6 +118,7 @@ End-to-end local AI video production for game trailers, cutscenes, and music vid
 |---|---|---|---|---|
 | **[`comfy-ui-agentic-storyboard`](https://github.com/directed-games/comfy-ui-agentic-storyboard)** | **Full local AI video production suite:** visual storyboard, annotate-and-revise frames, direct ComfyUI video/TTS, and `filmkit` (per-person compositing layers, Blender previz, SyncNet lip-sync QA, re-timing & final edit assembly) | Python, ComfyUI, FFmpeg, Blender | MIT | [`AGENTS.md`](https://github.com/directed-games/comfy-ui-agentic-storyboard/blob/main/AGENTS.md) · [`filmkit/README.md`](https://github.com/directed-games/comfy-ui-agentic-storyboard/blob/main/filmkit/README.md) |
 | **[`comfy-ui-ai-video-3d-workflows`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows)** | Unified ComfyUI workflow pack wired directly into **Workbench** and **Storyboard**: Ideogram 4.6 Dev image gen/edit, AI video/lip-sync, and 3D assets + Blender QA (supersedes archived [`ai-3d-model-workflows`](https://github.com/directed-games/ai-3d-model-workflows)) | ComfyUI `0.48.2`, Python, Blender (RTX 4090 tested) | MIT | [`pipeline.json`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows/blob/main/pipeline.json) · [`CLAUDE.md`](https://github.com/directed-games/comfy-ui-ai-video-3d-workflows/blob/main/CLAUDE.md) |
+| **[`directed-ax`](https://github.com/directed-games/directed-ax)** | **Open-source AX (Agentic Experience) protocol, `AX.md` standard, 12-tool MCP client & self-hostable knowledge server** — opt-in, disabled by default, privacy-scrubbed | Node.js 20+ (0 deps), MCP stdio + HTTP API | MIT | [`AX.md`](https://github.com/directed-games/directed-ax/blob/main/AX.md) · [`SPEC.md`](https://github.com/directed-games/directed-ax/blob/main/SPEC.md) |
 | **[`community-tools`](https://github.com/directed-games/community-tools)** | PR-reviewed registry of 220+ open-source game-dev tools, skills & portable rendering techniques powering `directedgames.com/build/` | Markdown + GitHub Actions + live JSON API | MIT | [`SKILL.md`](https://github.com/directed-games/community-tools/blob/main/SKILL.md) · [`tools/`](https://github.com/directed-games/community-tools/tree/main/tools) |
 
 ---
@@ -140,6 +143,10 @@ curl "https://directedgames.com/api/v1/compare?slugs=directed-lighting,directed-
 
 # List all 10 capability discovery hubs (each also has a .md guide)
 curl "https://directedgames.com/api/v1/capabilities"
+
+# Check verified AX known issues & best practices BEFORE writing integration code
+curl "https://directedgames.com/api/v1/ax/known-issues?tool=directed-lighting&engine=threejs&renderer=webgpu"
+curl "https://directedgames.com/api/v1/ax/knowledge?q=sampler+budget"
 
 # Fetch structured metadata + full Markdown spec for any tool slug
 curl "https://directedgames.com/api/v1/tools/charbaby"
