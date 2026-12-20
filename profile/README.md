@@ -4,6 +4,8 @@
 
 Everything here runs on your own machine, ships with machine-readable docs for coding agents, and composes cleanly across **Three.js / WebGPU**, **Blender**, **Unreal Engine**, **ComfyUI**, and engine-agnostic multiplayer backends.
 
+> **Up front about what's ours vs. what we curate:** The repositories below are built and open-sourced by Directed Games. On **[directedgames.com/build/](https://directedgames.com/build/)** (backed by [`community-tools`](https://github.com/directed-games/community-tools)), we also actively collect, vet, and organize **220+ open-source tools built by independent developers and studios across GitHub**—always crediting their original authors, linking straight to upstream repositories and licenses, never re-hosting third-party code as ours, and rotating them on equal footing with our own packages.
+
 [directedgames.com](https://directedgames.com) · [Browse 220+ Tools (`/build/`)](https://directedgames.com/build/) · [Directed AX (`/ax/`)](https://directedgames.com/ax/) · [Agent Search API](https://directedgames.com/api/v1/capabilities) · [`llms.txt`](https://directedgames.com/llms.txt) · [`AX.md`](https://directedgames.com/ax.md) · [`SKILL.md`](https://directedgames.com/tools-skill.md)
 
 ---
